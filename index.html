@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Click Speed Game</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle, #1a2a6c, #b21f1f, #fdbb2d);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    color: #fff;
+  }
+
+  .box {
+    background: rgba(0,0,0,0.4);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    width: 320px;
+  }
+
+  .btn {
+    margin-top: 20px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: #00ffcc;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.1s;
+  }
+
+  .btn:active {
+    transform: scale(0.9);
+  }
+
+  #score, #time {
+    font-size: 22px;
+    margin-top: 10px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>⚡ Tez bos!</h2>
+  <p>10 soniya ichida tugmani bos!</p>
+
+  <div id="time">Vaqt: 10</div>
+  <div id="score">Ball: 0</div>
+
+  <button class="btn" onclick="clickBtn()">BOS!</button>
+</div>
+
+<script>
+  let score = 0;
+  let time = 10;
+  let gameOver = false;
+
+  const timer = setInterval(() => {
+    if (time > 0) {
+      time--;
+      document.getElementById("time").innerText = "Vaqt: " + time;
+    } else {
+      gameOver = true;
+      clearInterval(timer);
+      document.querySelector(".btn").disabled = true;
+      document.getElementById("time").innerText = "⏰ Tugadi!";
+    }
+  }, 1000);
+
+  function clickBtn() {
+    if (!gameOver) {
+      score++;
+      document.getElementById("score").innerText = "Ball: " + score;
+    }
+  }
+</script>
+
+</body>
+</html>
